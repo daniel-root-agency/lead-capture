@@ -32,6 +32,19 @@ const SCRIPT_TESTS = [
   { n: "S9", name: "Script plus tracking snippet", sw: "Both on", go: `/contact?${google}`, check: "The snippet adds hidden crm_ fields to the form. Do they show up as clutter in Intake Notes?" },
   { n: "S10", name: "Forwarding", sw: "Lead script on", go: "/contact", check: "With a destination URL set on the script: the submission's forwarding result shows OK or failed per URL." },
   { n: "S11", name: "Same person twice", sw: "Lead script on", go: "/contact", check: "Second submission with the same email is logged as a repeat; no second prospect." },
+  { n: "S12", name: "Fields with no name", sw: "Lead script on", go: "/hard-to-capture", check: "Form 1: nothing usable reaches the CRM." },
+  { n: "S13", name: "Form sent by code", sw: "Lead script on", go: "/hard-to-capture", check: "Form 2: form.submit() is missed; requestSubmit() is captured." },
+  { n: "S14", name: "No form tag", sw: "Lead script on", go: "/hard-to-capture", check: "Form 3: nothing reaches the CRM." },
+  { n: "S15", name: "Third-party form in a frame", sw: "Lead script on", go: "/hard-to-capture", check: "Form 4: nothing reaches the CRM." },
+  { n: "S16", name: "Pop-up that appears later", sw: "Lead script on", go: "/hard-to-capture", check: "Form 5: captured; needs its own mapping." },
+  { n: "S17", name: "Multi-step forms", sw: "Lead script on", go: "/multi-step", check: "A loses step 1; B sends everything once; C sends twice." },
+  { n: "S18", name: "Form that rejects bad values", sw: "Lead script on", go: "/validation", check: "One submission per press of Send, including the rejected ones." },
+  { n: "S19", name: "Several values under one name", sw: "Lead script on", go: "/field-types", check: "Are all ticked services and chosen days kept, or only one?" },
+  { n: "S20", name: "Consent, spam trap, date, number, file", sw: "Lead script on", go: "/field-types", check: "Consent arrives as a note only; spam trap is copied when filled; file skipped." },
+  { n: "S21", name: "Standard names without mapping", sw: "Lead script on", go: "/standard-names", check: "name / email / phone still fail until mapped." },
+  { n: "S22", name: "Same form id on two pages", sw: "Lead script on", go: "/landing-a", check: "Mapping page B erases page A's mapping." },
+  { n: "S23", name: "Mapping erased by a sparse submission", sw: "Lead script on", go: "/contact", check: "Map the Contact form, send once with phone empty, open the mapping and save. Is the phone mapping gone?" },
+  { n: "S24", name: "Unusual data", sw: "Lead script on", go: "/data-tests", check: "Phone only, email only, invalid email, odd names and phones, long text, double-click." },
 ];
 
 function Table({ rows }) {
